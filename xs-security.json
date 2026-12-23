@@ -1,0 +1,26 @@
+{
+  "xsappname": "orkestra-ai-test",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.AgendaUser",
+      "description": "Gérer son agenda et ses rapports"
+    },
+    {
+      "name": "$XSAPPNAME.ReportImport",
+      "description": "Déposer uniquement les simulations Muse du pilote"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "AgendaUser",
+      "description": "Utiliser Orkestra",
+      "scope-references": [
+        "$XSAPPNAME.AgendaUser"
+      ]
+    }
+  ],
+  "authorities": [
+    "$XSAPPNAME.ReportImport"
+  ]
+}

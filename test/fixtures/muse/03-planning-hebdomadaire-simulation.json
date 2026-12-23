@@ -1,0 +1,12 @@
+{
+  "source": "Muse",
+  "runId": "planning-hebdomadaire-20261221T103333Z-21be74",
+  "date": "2026-12-21T10:33:33Z",
+  "state": "success",
+  "summary": "SIMULATION - Proposition fictive de planning hebdomadaire. Resultat simule : une semaine structuree en blocs quotidiens recherche PFE, preparation technique SAP CAP et Joule Studio, dossier d'etudes en France et developpement d'Orkestra AI, avec une demi-journee de marge pour les imprevus. Information importante simulee : le bloc le plus charge tomberait le lundi, a alleger avant validation. Difficulte simulee : deux echeances fictives se chevauchent le jeudi. Cette proposition ne modifie aucun agenda : elle attend la validation de Hamza dans Orkestra AI avant tout ajout au planning reel.",
+  "simulation": true,
+  "suggestion": {
+    "title": "Valider ou ajuster le planning hebdomadaire simule",
+    "duration": 20
+  }
+}

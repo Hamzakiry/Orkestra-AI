@@ -1,0 +1,70 @@
+#cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.assistant {
+  display: flex;
+  flex-direction: column;
+}
+.assistant p {
+  font-size: 14px;
+  margin: 15px 0;
+}
+.stamp {
+  margin: auto 0 12px;
+  background: #edf3ff;
+  color: #214b84;
+  padding: 18px;
+  border-radius: 14px;
+}
+.assistant:nth-child(2) .stamp {
+  background: #f4eeff;
+  color: #643e91;
+}
+.stamp small {
+  color: inherit;
+}
+.stamp strong {
+  display: block;
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  margin: 4px 0;
+}
+.stamp span,
+.assistant .tools {
+  font-size: 14px;
+}
+.assistant .tools {
+  border-top: 1px solid #e0e9e2;
+  padding-top: 15px;
+}
+#recent strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  #cards {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .tabs {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .tabs button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .stamp strong {
+    font-size: 20px;
+  }
+  .assistant .flex {
+    gap: 7px;
+  }
+  #recent .row {
+    gap: 6px;
+  }
+  #sources h2 {
+    font-size: 18px;
+  }
+}

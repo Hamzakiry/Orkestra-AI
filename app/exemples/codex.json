@@ -1,0 +1,12 @@
+{
+  "source": "Codex",
+  "runId": "codex-tests-20270104",
+  "date": "2027-01-04T09:15:00Z",
+  "state": "partial",
+  "simulation": true,
+  "summary": "Huit tests réussis sur neuf. Le scénario de réimportation doit être vérifié avant la revue.",
+  "suggestion": {
+    "title": "Revoir le test de réimportation",
+    "duration": 30
+  }
+}

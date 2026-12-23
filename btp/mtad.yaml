@@ -1,0 +1,40 @@
+_schema-version: "3.3"
+ID: orkestra-trial
+version: 1.0.0
+modules:
+  - name: orkestra-trial-api
+    type: nodejs
+    path: api
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 512M
+      disk-quota: 1G
+      instances: 1
+      no-route: true
+      health-check-type: process
+    properties:
+      NODE_ENV: production
+    requires:
+      - name: orkestra-trial-auth
+      - name: orkestra-trial-db
+  - name: orkestra-trial-db-deployer
+    type: hdb
+    path: db
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 256M
+      disk-quota: 1G
+    requires:
+      - name: orkestra-trial-db
+resources:
+  - name: orkestra-trial-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+  - name: orkestra-trial-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: xs-security.json

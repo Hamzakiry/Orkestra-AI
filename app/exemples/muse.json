@@ -1,0 +1,12 @@
+{
+  "source": "Muse",
+  "runId": "muse-pfe-20270104",
+  "date": "2027-01-04T08:30:00Z",
+  "state": "success",
+  "simulation": true,
+  "summary": "Trois offres de stage PFE à comparer selon les missions, les technologies et la date de début.",
+  "suggestion": {
+    "title": "Comparer les trois offres de stage PFE",
+    "duration": 45
+  }
+}

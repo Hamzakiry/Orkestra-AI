@@ -1,0 +1,12 @@
+{
+  "source": "Muse",
+  "runId": "veille-pfe-20261221T103333Z-295463",
+  "date": "2026-12-21T10:33:33Z",
+  "state": "success",
+  "summary": "SIMULATION - Veille quotidienne fictive des stages PFE SAP et IA. Resultat simule : 12 offres examinees, 3 retenues dans l'axe IA / Big Data x SAP Business AI, BTP et Joule Studio, 2 ecartes pour calendrier incompatible avec une disponibilite au 20 fevrier 2027, 7 doublons deja connus. Information importante simulee : les 3 offres retenues demandent une comparaison des missions, de la duree et du canal de candidature avant toute decision. Difficulte simulee : une offre ne publie pas sa date de debut, a confirmer sur la page officielle. Aucune candidature reelle n'a ete envoyee : ce rapport sert uniquement a tester l'integration dans Orkestra AI.",
+  "simulation": true,
+  "suggestion": {
+    "title": "Comparer les trois offres PFE SAP et IA simulees",
+    "duration": 45
+  }
+}

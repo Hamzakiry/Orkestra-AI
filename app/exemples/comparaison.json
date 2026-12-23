@@ -1,0 +1,26 @@
+[
+  {
+    "source": "Muse",
+    "runId": "s5-demo-0",
+    "date": "2026-12-21T08:00:00Z",
+    "simulation": true,
+    "state": "partial",
+    "summary": "SIMULATION · Le test des droits reste à vérifier.",
+    "suggestion": {
+      "title": "Relire les résultats des tests SAP CAP",
+      "duration": 30
+    }
+  },
+  {
+    "source": "Codex",
+    "runId": "s5-demo-1",
+    "date": "2026-12-21T08:01:00Z",
+    "simulation": true,
+    "state": "success",
+    "summary": "SIMULATION · Les tests de dédoublonnage sont terminés.",
+    "suggestion": {
+      "title": "Relire les tests SAP CAP",
+      "duration": 20
+    }
+  }
+]

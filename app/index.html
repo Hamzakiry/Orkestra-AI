@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Ma journée · Orkestra AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f8f5;
+      color: #172f29;
+      font:
+        15px/1.45 "Segoe UI",
+        Arial,
+        sans-serif;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-weight: 600;
+    }
+    button:hover {
+      filter: brightness(0.93);
+      text-decoration: underline;
+    }
+    button:focus-visible {
+      outline: 3px solid #cb803d;
+      outline-offset: 2px;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #dee5de;
+    }
+    nav,
+    main {
+      width: min(1160px, 92%);
+      margin: auto;
+    }
+    nav,
+    .flex,
+    .row,
+    .date {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    nav {
+      height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -1px;
+      gap: 9px;
+    }
+    .brand svg {
+      width: 34px;
+    }
+    .grow {
+      flex: 1;
+    }
+    .badge,
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 8px;
+      padding: 5px 9px;
+      background: #edf1eb;
+    }
+    .badge {
+      background: #fff2da;
+      color: #865311;
+    }
+    .avatar {
+      border-radius: 50%;
+      background: #173f36;
+      color: white;
+      padding: 10px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .date {
+      margin: 35px 0 26px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 40px;
+      letter-spacing: -1.7px;
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+    }
+    h3 {
+      font-size: 17px;
+      line-height: 1.35;
+    }
+    p,
+    small,
+    .muted {
+      color: #586e66;
+    }
+    p {
+      margin-top: 6px;
+    }
+    small {
+      font-size: 13px;
+    }
+    .primary,
+    .outline {
+      background: #175b47;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-size: 14px;
+    }
+    .outline {
+      background: white;
+      color: #28483d;
+      border: 1px solid #d6ded7;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.95fr 1fr;
+      gap: 24px;
+    }
+    .panel,
+    .hero {
+      border: 1px solid #dfe5df;
+      background: white;
+      border-radius: 21px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .panel {
+      padding: 23px;
+    }
+    .hero {
+      background: #103f35;
+      position: relative;
+      color: #fff;
+      border: 0;
+    }
+    .hero > svg {
+      position: absolute;
+      right: 0;
+      height: 100%;
+      width: 58%;
+      top: 0;
+    }
+    .now {
+      position: relative;
+      padding: 26px 28px;
+    }
+    .eyebrow {
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      font-size: 11px;
+    }
+    .now .eyebrow {
+      color: #ccf5c2;
+    }
+    .now h2 {
+      font-size: 30px;
+      margin: 12px 0 4px;
+      letter-spacing: -1px;
+    }
+    .now button {
+      margin-top: 22px;
+      background: #ffffff1a;
+      border: 1px solid #ffffff55;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+    .next {
+      background: white;
+      color: #172f29;
+      padding: 18px 26px;
+      width: 100%;
+      text-align: left;
+      position: relative;
+    }
+    .next .eyebrow {
+      color: #24725a;
+    }
+    .row {
+      display: flex;
+      text-align: left;
+      width: 100%;
+      padding: 16px 0;
+      border-top: 1px solid #e8ece6;
+      font-weight: 500;
+    }
+    .row strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+    .time {
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      width: 49px;
+    }
+    .symbol {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .m {
+      background: #f1e9ff;
+      color: #7046b6;
+    }
+    .c {
+      background: #e5efff;
+      color: #205ca2;
+    }
+    .p {
+      background: #e4f4e8;
+      color: #196344;
+    }
+    .row.active {
+      color: #126847;
+    }
+    .heading {
+      padding-bottom: 17px;
+    }
+    .chev {
+      font-size: 21px;
+      color: #718179;
+    }
+    .count {
+      font-size: 13px;
+      color: #195e46;
+      background: #dcf3e5;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .request {
+      padding: 18px 0;
+      border-top: 1px solid #e8ece6;
+    }
+    .request h3 {
+      margin: 11px 0 4px;
+    }
+    .request p,
+    .insight p {
+      font-size: 14px;
+    }
+    .request button,
+    .link {
+      margin-top: 14px;
+      color: #176249;
+      font-size: 14px;
+    }
+    .request:last-child {
+      padding-bottom: 0;
+    }
+    .insight {
+      background: #eaf1e6;
+      border-color: #dce7d8;
+    }
+    .insight h3 {
+      margin-top: 12px;
+    }
+    .insight p {
+      line-height: 1.6;
+      color: #38554a;
+    }
+    footer {
+      text-align: center;
+      padding: 5px 0 30px;
+    }
+    dialog {
+      border: 0;
+      width: min(450px, 92%);
+      color: inherit;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 12px 50px #11352829;
+    }
+    dialog::backdrop {
+      background: #0e2b2566;
+    }
+    dialog h2 {
+      margin: 15px 0;
+    }
+    dialog p {
+      margin-bottom: 16px;
+    }
+    input {
+      display: block;
+      border: 1px solid #cad6ce;
+      border-radius: 8px;
+      padding: 9px;
+      width: 100%;
+      margin: 6px 0 14px;
+    }
+    dialog .flex {
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    #error {
+      color: #a03921;
+    }
+    .close {
+      font-size: 24px;
+      line-height: 1;
+    }
+    .mobile {
+      display: none;
+    }
+    @media (max-width: 850px) {
+      .grid {
+        display: block;
+      }
+      main,
+      nav {
+        width: min(94%, 680px);
+      }
+      .mobile {
+        display: inline-block;
+      }
+      .date {
+        margin: 22px 0;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .date > div {
+        flex-basis: 100%;
+      }
+      .date button {
+        flex: 1;
+        padding: 10px 6px;
+      }
+      .panel {
+        padding: 18px;
+      }
+      .now {
+        padding: 22px;
+      }
+      .now h2 {
+        font-size: 24px;
+      }
+      .hero > svg {
+        width: 49%;
+        opacity: 0.73;
+      }
+      .next {
+        padding: 16px;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .next .eyebrow {
+        font-size: 10px;
+      }
+      nav {
+        height: 62px;
+        gap: 9px;
+      }
+      .brand {
+        font-size: 19px;
+      }
+      .avatar {
+        padding: 8px;
+      }
+      .badge {
+        font-size: 11px;
+      }
+      h1 {
+        font-size: 32px;
+      }
+      .row {
+        gap: 9px;
+      }
+      .row strong {
+        font-size: 14px;
+      }
+      .time {
+        width: 40px;
+      }
+      .symbol {
+        width: 32px;
+        height: 32px;
+      }
+      .row small {
+        font-size: 12px;
+      }
+      .now .clock {
+        font-size: 13px;
+      }
+      .panel,
+      .hero {
+        margin-bottom: 14px;
+        border-radius: 16px;
+      }
+      .date p {
+        font-size: 14px;
+      }
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      right: 15%;
+      top: 82px;
+      transform: translate(50%, -50%);
+      width: 86px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffda89;
+    }
+    .next .eyebrow {
+      text-transform: uppercase;
+    }
+    .next .grow,
+    dialog h2 {
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 1050px) {
+      .hero:before {
+        width: 62px;
+        right: 13%;
+        top: 78px;
+      }
+      .hero > svg {
+        opacity: 1;
+      }
+    }
+  </style>
+  <style>
+    a {
+      color: #175b47;
+      font-weight: 600;
+    }
+    button,
+    dialog,
+    .row strong {
+      overflow-wrap: anywhere;
+    }
+    button .grow,
+    .row .grow {
+      min-width: 0;
+    }
+    .now {
+      min-height: 205px;
+    }
+    .now h2,
+    .clock {
+      max-width: 66%;
+      overflow-wrap: anywhere;
+    }
+    .hero > svg {
+      height: 265px;
+    }
+    .date input {
+      padding: 7px;
+      width: auto;
+      font-size: 14px;
+      margin: 0;
+    }
+    .empty {
+      padding: 24px 0;
+      border-top: 1px solid #dee5de;
+    }
+    .empty p {
+      margin-bottom: 16px;
+    }
+    .danger,
+    #error {
+      overflow-wrap: anywhere;
+    }
+    .danger,
+    #error,
+    #warning {
+      color: #a63622;
+    }
+    #warning:not(:empty) {
+      padding: 15px;
+      background: #ffede4;
+      margin-bottom: 16px;
+    }
+    .request {
+      overflow-wrap: anywhere;
+    }
+    dialog label {
+      display: block;
+    }
+    .done strong {
+      text-decoration: line-through;
+      color: #66776f;
+    }
+    .badge {
+      background: #e5f1e9;
+      color: #18513b;
+    }
+    .tools {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .tools button {
+      font-size: 14px;
+    }
+    .tools input {
+      min-width: 0;
+    }
+    progress {
+      width: 100%;
+      accent-color: #175b47;
+      height: 9px;
+      margin: 12px 0;
+    }
+    .focus {
+      scroll-margin-top: 12px;
+    }
+    .now button {
+      background: #144f40;
+    }
+    .now .clock {
+      background: #103f35ed;
+      width: fit-content;
+      border-radius: 6px;
+      padding: 3px 6px;
+    }
+    .next {
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 600px) {
+      .now h2 {
+        font-size: 22px;
+      }
+      .date .tools button {
+        flex: none;
+      }
+      .now h2,
+      .clock {
+        max-width: 74%;
+      }
+      .date .tools {
+        gap: 8px;
+      }
+      .date .tools input {
+        max-width: 150px;
+      }
+      .date .tools button {
+        padding: 6px;
+        min-width: 42px;
+        min-height: 42px;
+      }
+      .date .tools {
+        gap: 5px;
+      }
+      .date .tools input {
+        height: 42px;
+      }
+      .now {
+        min-height: 200px;
+      }
+      .panel {
+        padding: 16px;
+      }
+    }</style
+  ><link rel="stylesheet" href="week.css" />
+  <link rel="stylesheet" href="sources.css" />
+  <header>
+    <nav>
+      <div class="brand">
+        <svg viewBox="0 0 36 36">
+          <rect width="36" height="36" rx="11" fill="#155744" />
+          <path
+            d="M7 17v4m5-10v14m6-19v24m6-19v14m5-10v4"
+            stroke="#caf39e"
+            stroke-width="3"
+            stroke-linecap="round"
+          /></svg
+        >Orkestra AI
+      </div>
+      <span class="grow"></span><span class="badge">SAP CAP · Local</span
+      ><span class="avatar">HK</span>
+    </nav>
+  </header>
+  <main>
+    <div class="tabs">
+      <button id="daily" onclick="showReports(false)" aria-pressed="true">
+        Mon agenda
+      </button>
+      <button id="history" onclick="showReports(true)" aria-pressed="false">
+        Rapports <span id="count"></span>
+      </button>
+      <button id="sourcesTab" onclick="openSources()" aria-pressed="false">
+        Assistants
+      </button>
+    </div>
+    <section id="sources" hidden>
+      <div class="date">
+        <div class="grow">
+          <h1>Suivi des assistants</h1>
+          <p id="checked"></p>
+        </div>
+        <button class="primary" id="refresh" onclick="load()">
+          ↻ Actualiser
+        </button>
+      </div>
+      <div id="cards" aria-live="polite"></div>
+      <section class="panel">
+        <div class="flex heading">
+          <h2 class="grow">Dernières réceptions</h2>
+          <button onclick="showReports(true)">Historique →</button>
+        </div>
+        <div id="recent"></div>
+      </section>
+    </section>
+    <section id="reports" hidden>
+      <div class="date">
+        <div class="grow">
+          <h1>Rapports</h1>
+          <p>Historique des rapports · Heure de Casablanca</p>
+        </div>
+        <button class="primary" id="upload">↑ Importer du JSON</button>
+        <input
+          hidden
+          type="file"
+          id="file"
+          accept=".json,application/json"
+          multiple
+        />
+      </div>
+      <div class="grid">
+        <section class="panel">
+          <div class="flex heading">
+            <h2 class="grow">Historique</h2>
+            <select id="filter" aria-label="Filtrer les rapports">
+              <option value="">Tous</option>
+              <option>Muse</option>
+              <option>Codex</option>
+              <option value="pending">À valider</option>
+              <option value="merged">Fusionnées</option>
+            </select>
+          </div>
+          <p role="status" id="notice"></p>
+          <div id="results"></div>
+        </section>
+        <aside>
+          <section class="panel insight">
+            <div class="eyebrow">SIMULATION</div>
+            <h3>Essayer avec deux rapports</h3>
+            <p>
+              Examine les suggestions de Muse et Codex avant de les ajouter à
+              ton agenda. Les exemples restent dans ton historique.
+            </p>
+            <button class="primary" id="examples">
+              Importer les deux exemples
+            </button>
+            <div class="tools">
+              <a download href="exemples/muse.json">Muse ↓</a
+              ><a download href="exemples/codex.json">Codex ↓</a>
+            </div>
+          </section>
+          <section class="panel">
+            <h3>Import manuel</h3>
+            <p>
+              Choisis jusqu’à 20 rapports JSON par lot. Aucune connexion directe
+              aux assistants n’est active.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <div id="agenda">
+      <div class="date">
+        <div class="grow">
+          <h1>Ma journée</h1>
+          <p id="day"></p>
+          <div class="tools">
+            <button
+              class="outline"
+              onclick="shift(-1)"
+              aria-label="Jour précédent"
+            >
+              ‹
+            </button>
+            <input
+              type="date"
+              id="picker"
+              aria-label="Date du planning"
+              min="1000-01-01"
+              max="9999-12-31"
+            />
+            <button
+              class="outline"
+              onclick="shift(1)"
+              aria-label="Jour suivant"
+            >
+              ›</button
+            ><button onclick="selectDay(today())">Aujourd’hui</button>
+          </div>
+        </div>
+        <button class="outline" id="planner" onclick="openPlanner()">Organiser ma journée</button>
+        <button class="primary" id="add" onclick="edit()">
+          ＋ Ajouter une tâche
+        </button>
+      </div>
+      <div id="hoursNote" hidden></div>
+      <div id="warning" role="alert"></div>
+      <section class="panel" id="weekly">
+        <div class="flex heading">
+          <button aria-label="Semaine précédente" onclick="shift(-7)">‹</button>
+          <h2 id="range" class="grow"></h2>
+          <button aria-label="Semaine suivante" onclick="shift(7)">›</button>
+        </div>
+        <div id="week"></div>
+        <details id="summary"><summary>Bilan de la semaine <span id="totalTime"></span></summary>
+          <div id="summaryBody"></div>
+        </details>
+      </section>
+      <details class="panel" id="pilot">
+        <summary>Essai sur cinq matinées <span id="pilotCount"></span></summary>
+        <p>Lance le chrono avant de lire ton agenda. Arrête-le dès que tu sais par quoi commencer. Note ensuite les ajustements faits à la main.</p>
+        <div class="tools">
+          <button class="primary" id="chrono">Démarrer</button>
+          <button class="outline" id="cancelTimer">Annuler</button>
+        </div>
+        <p id="pilotStatus" role="status"></p>
+        <form id="pilotForm" hidden>
+          <label>Corrections manuelles<input id="changes" type="number" min="0" max="999" required></label>
+          <button class="primary">Enregistrer la matinée</button>
+        </form>
+        <ol id="pilotDays"></ol>
+        <p id="pilotResult"></p>
+        <button class="outline" id="pilotExport">Exporter le relevé CSV</button>
+        <small>Une mesure par jour, heure de Casablanca. Données locales à ce navigateur et à ce profil, hors sauvegarde de l’agenda. Aucun envoi.</small>
+      </details>
+      <div class="grid">
+        <div>
+          <section class="hero">
+            <svg
+              viewBox="0 0 420 285"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="fade">
+                  <stop stop-color="#103f35" />
+                  <stop offset="1" stop-color="#103f35" stop-opacity="0" />
+                </linearGradient>
+                <pattern
+                  id="lines"
+                  width="6"
+                  height="6"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(35)"
+                >
+                  <path stroke="#d5f5ad" stroke-width="1.5" d="M0 0V6" />
+                </pattern>
+              </defs>
+              <path fill="#48826b" d="M0 180Q100 35 201 99T420 53V240H0" />
+              <path fill="#98c990" d="M0 110Q120 210 240 130T420 96V240H0" />
+              <path fill="#296d54" d="M0 170Q110 70 236 142T420 115V240H0" />
+              <path
+                fill="url(#lines)"
+                d="M80 180Q200 202 311 142T420 125V230H80"
+              />
+              <path fill="#154e3f" d="M0 130Q160 225 290 180T420 165V240H0" />
+              <rect width="270" height="245" fill="url(#fade)" />
+            </svg>
+
+            <div class="now" id="now"></div>
+            <div id="next"></div>
+          </section>
+          <section class="panel focus" id="planning">
+            <div class="flex heading">
+              <h2 class="grow">Planning du jour</h2>
+              <small id="total"></small>
+            </div>
+            <div id="list"></div>
+          </section>
+        </div>
+        <aside>
+          <section class="panel">
+            <h2>Mon avancement</h2>
+            <div id="progress"></div>
+          </section>
+          <section class="panel">
+            <div id="morning"></div>
+            <div id="queue"></div>
+<button class="link" id="tryPair">Importer deux simulations</button>
+            <button class="link" onclick="showReports(true)">
+              Ouvrir les rapports →
+            </button>
+          </section>
+          <section class="panel insight">
+            <div class="eyebrow">ESPACES DE TEST</div>
+            <h3 id="user"></h3>
+            <p>
+              Enregistrement sur ce PC avec SAP CAP et SQLite. Les deux profils
+              de démonstration ont des agendas séparés.
+            </p>
+            <div class="tools">
+              <button class="outline" onclick="switchUser()">
+                Changer de profil</button
+              ><button onclick="load()">Actualiser</button>
+            </div>
+            <button class="link" onclick="backup()">
+              Exporter les activités ↓
+            </button>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <dialog id="box" aria-labelledby="title"></dialog>
+  <script src="/moment.js"></script>
+  <script src="/zone.js"></script>
+  <script src="weekly.js"></script>
+  <script src="sources.js"></script>
+  <script src="brief.js"></script>
+  <script src="morning.js"></script>
+  <script src="reports.js"></script>
+  <script src="planner.js"></script>
+  <script src="pilot.js"></script>
+  <script src="agenda.js"></script>
+</html>

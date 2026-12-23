@@ -1,0 +1,12 @@
+{
+  "source": "Muse",
+  "runId": "bilan-candidatures-relances-20261221T103333Z-f8e9ed",
+  "date": "2026-12-21T10:33:33Z",
+  "state": "partial",
+  "summary": "SIMULATION - Bilan fictif des candidatures et relances PFE. Resultat simule : 18 candidatures suivies, 5 accusees de reception, 1 invitation d'entretien simulee a preparer, 4 relances dues a J+14 vers des contacts humains nommes, 8 dossiers en attente de mot de passe portail ou d'information manquante. Information importante simulee : l'invitation d'entretien passerait avant tout nouvel envoi. Difficultes simulees : deux portails bloques par la creation de compte et une adresse postale incomplete. Aucun e-mail reel, aucune relance reelle et aucune candidature reelle : donnees de test uniquement, pour valider l'affichage dans Orkestra AI.",
+  "simulation": true,
+  "suggestion": {
+    "title": "Relire les quatre relances simulees avant validation",
+    "duration": 30
+  }
+}
