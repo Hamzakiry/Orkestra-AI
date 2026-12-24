@@ -666,6 +666,7 @@
               <option value="merged">Fusionnées</option>
             </select>
           </div>
+          <button class="outline" id="pasteReport">Coller un rapport Muse ou Codex</button>
           <p role="status" id="notice"></p>
           <div id="results"></div>
         </section>
@@ -731,13 +732,23 @@
       </div>
       <div id="hoursNote" hidden></div>
       <div id="warning" role="alert"></div>
+      <section class="panel" id="myWork" hidden></section>
       <section class="panel" id="weekly">
+        <div id="viewbar">
+          <div role="group" aria-label="Vue du calendrier">
+            <button id="byWeek" aria-pressed="true" onclick="calendarMode(false)">Semaine</button>
+            <button id="byMonth" aria-pressed="false" onclick="calendarMode(true)">Mois</button>
+          </div>
+          <span id="calendarCounts"></span>
+        </div>
         <div class="flex heading">
-          <button aria-label="Semaine précédente" onclick="shift(-7)">‹</button>
+          <button id="calPrev" aria-label="Semaine précédente" onclick="moveCalendar(-1)">‹</button>
           <h2 id="range" class="grow"></h2>
-          <button aria-label="Semaine suivante" onclick="shift(7)">›</button>
+          <button id="calNext" aria-label="Semaine suivante" onclick="moveCalendar(1)">›</button>
         </div>
         <div id="week"></div>
+        <div id="month" hidden></div>
+        <div id="dayFocus"></div>
         <details id="summary"><summary>Bilan de la semaine <span id="totalTime"></span></summary>
           <div id="summaryBody"></div>
         </details>
@@ -847,5 +858,7 @@
   <script src="reports.js"></script>
   <script src="planner.js"></script>
   <script src="pilot.js"></script>
+  <script src="calendar.js"></script>
+  <script src="work.js"></script>
   <script src="agenda.js"></script>
 </html>

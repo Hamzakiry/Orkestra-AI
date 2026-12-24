@@ -6,6 +6,8 @@ entity Activities : cuid {
   startsAt : Timestamp not null;
   endsAt : Timestamp not null;
   locked : Boolean default false;
+  priority : Integer default 2;
+  dueAt : Timestamp;
   done : Boolean default false;
   revision : Integer default 1;
 }

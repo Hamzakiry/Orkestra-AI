@@ -1,5 +1,6 @@
 function render() {
-  week();
+  drawWork();
+  drawCalendar();
   drawSummary();
   drawPilot();
   drawHours();
@@ -112,6 +113,7 @@ function render() {
               : a.start < now
                 ? "En retard"
                 : "À venir") +
+          taskHint(a) +
           "</small></span>›</button>",
       )
       .join("") ||
@@ -322,6 +324,8 @@ function values(a) {
     day: s.format("YYYY-MM-DD"),
     time: s.format("HH:mm"),
     duration: localTime(a.endsAt).diff(s, "minutes"),
+    priority: a.priority ?? 2,
+    dueAt: a.dueAt || null,
     done: a.done,
     locked: a.locked,
   };
@@ -337,7 +341,9 @@ function details(i) {
       localTime(a.endsAt).format("DD/MM HH:mm") +
       " · " +
       v.duration +
-      ' min</p><div class="flex"><button class="primary" id="done">' +
+      " min" +
+      taskHint(a) +
+      ' </p><div class="flex"><button class="primary" id="done">' +
       (a.done ? "Rouvrir" : "Terminer") +
       '</button><button class="outline" id="modify">' +
       (a.locked ? "Déverrouiller" : "Modifier") +
@@ -390,7 +396,7 @@ function edit(i = -1, report = null) {
       : values(tasks[i]);
   modal(
     i < 0 ? "Nouvelle tâche" : "Modifier la tâche",
-    '<form id="form"><label>Intitulé<input id="name" maxlength="90" required></label><label>Date<input type="date" id="date" min="1000-01-01" max="9999-12-31" required></label><label>Début<input id="start" type="time" required></label><label>Durée en minutes<input type="number" id="duration" min="1" max="1440" required></label><label><input type="checkbox" id="lock"> Rendez-vous fixe</label><button class="primary">Enregistrer</button></form>',
+    '<form id="form"><label>Intitulé<input id="name" maxlength="90" required></label><label>Date<input type="date" id="date" min="1000-01-01" max="9999-12-31" required></label><label>Début<input id="start" type="time" required></label><label>Durée en minutes<input type="number" id="duration" min="1" max="1440" required></label><div class="limits"><label>Priorité<select id="importance"><option value="1">Haute</option><option value="2">Normale</option><option value="3">Basse</option></select></label><label>Échéance facultative (Casablanca)<input id="deadline" type="datetime-local"></label></div><label><input type="checkbox" id="lock"> Rendez-vous fixe</label><button class="primary">Enregistrer</button></form>',
   );
   if (report) {
     Object.assign(a, {
@@ -406,10 +412,20 @@ function edit(i = -1, report = null) {
   $("date").value = a.day;
   $("start").value = a.time;
   $("duration").value = a.duration;
+  $("importance").value = a.priority || 2;
+  $("deadline").value = a.dueAt
+    ? localTime(a.dueAt).format("YYYY-MM-DDTHH:mm")
+    : "";
   $("lock").checked = a.locked;
   $("form").onsubmit = async (e) => {
     e.preventDefault();
     const day = $("date").value;
+    const raw = $("deadline").value;
+    const limit = moment.tz(raw, "YYYY-MM-DDTHH:mm", true, zone);
+    if (raw && (!limit.isValid() || limit.format("YYYY-MM-DDTHH:mm") !== raw)) {
+      $("error").textContent = "Heure d’échéance invalide à Casablanca.";
+      return;
+    }
     await send(
       "save",
       {
@@ -418,6 +434,8 @@ function edit(i = -1, report = null) {
         day,
         time: $("start").value,
         duration: +$("duration").value,
+        priority: +$("importance").value,
+        dueAt: raw ? limit.toISOString() : null,
         locked: $("lock").checked,
       },
       day,

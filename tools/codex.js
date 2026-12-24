@@ -25,6 +25,25 @@ async function execute(args, port = 4108) {
       );
     return data.value;
   }
+  // A submission always persists a retryable local copy before attempting delivery.
+  if (mode === "submit") {
+    const { file } = await execute(["export", ...args.slice(1)], port);
+    try {
+      return { file, ...(await execute(["send", file], port)) };
+    } catch (err) {
+      throw Error(
+        err.message + " · Reprendre avec npm run codex -- send " + file,
+      );
+    }
+  }
+  if (mode === "check") {
+    if (!value || !/^[-A-Za-z0-9_.]{1,100}$/.test(value))
+      throw Error("Identifiant Codex requis.");
+    return {
+      runId: value,
+      decision: await call("codexStatus", { runId: value }),
+    };
+  }
   if (mode === "status") {
     return {
       accessible: true,
@@ -59,7 +78,7 @@ async function execute(args, port = 4108) {
   }
   if (mode !== "send" || !value)
     throw Error(
-      'Utilisation : status | export "résumé" ["action" minutes] | send fichier.json',
+      'Utilisation : status | check runId | submit "résumé" ["action" minutes] | export "résumé" ["action" minutes] | send fichier.json',
     );
   const report = JSON.parse(
     fs.readFileSync(value, "utf8").replace(/^\uFEFF/, ""),

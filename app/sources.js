@@ -6,6 +6,7 @@ const timestamp = (v) => localTime(v).format("DD/MM/YYYY · HH:mm:ss");
 const channelName = {
   "codex-local": "Dépôt local",
   file: "Import manuel",
+  "daily-local": "Point quotidien",
   odata: "OData",
 };
 function reportTitle(r) {
@@ -42,7 +43,7 @@ function drawSources() {
     (profile === "hamza" ? "Hamza" : "Profil de test") +
     " · " +
     timestamp(undefined) +
-    " à Casablanca · Actualisation manuelle";
+    " à Casablanca · Vérification des arrivées toutes les 30 s au premier plan";
   $("cards").replaceChildren();
   for (const source of assistants) {
     const isCodex = source === "Codex",
@@ -70,12 +71,12 @@ function drawSources() {
       '</span><h2 class="grow">' +
       source +
       '</h2><span class="chip">' +
-      (down ? "Indisponible" : isCodex ? "Sur demande" : "Fichiers JSON") +
+      (down ? "Indisponible" : real && localTime(real.runDate).isSame(localTime(),"day") ? "Reçu aujourd’hui" : "En attente") +
       "</span></div>" +
       "<p>" +
       (isCodex
-        ? "Dépôt local sur demande. Aucun accès aux conversations."
-        : "Import manuel. Aucune automatisation distante active.") +
+        ? "Propositions locales à valider avant planification."
+        : "Lecture via une session web accessible à Codex ou import JSON.") +
       "</p>" +
       '<div class="stamp"><small>Dernière réception</small><strong>' +
       (last ? timestamp(receipts.get(last.ID).receivedAt) : "—") +

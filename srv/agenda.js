@@ -65,7 +65,22 @@ module.exports = cds.service.impl(function () {
     if (ID) filter.ID = { "!=": ID };
     const clash = await SELECT.one.from(table).where(filter);
     if (clash) req.reject(409, "Créneau occupé par « " + clash.title + " ».");
+    const priority = req.data.priority ?? old?.priority ?? 2;
+    if (![1, 2, 3].includes(priority)) req.reject(400, "Priorité invalide.");
+    const raw = req.data.dueAt === undefined ? old?.dueAt : req.data.dueAt;
+    let dueAt = null;
+    if (raw != null && raw !== "") {
+      const limit = moment.parseZone(raw, moment.ISO_8601, true);
+      if (!limit.isValid() || !raw.endsWith("Z") || +limit < Date.parse(endsAt))
+        req.reject(
+          400,
+          "L’échéance doit être égale ou postérieure à la fin de la tâche.",
+        );
+      dueAt = limit.toISOString();
+    }
     const row = {
+      priority,
+      dueAt,
       title,
       startsAt,
       endsAt,

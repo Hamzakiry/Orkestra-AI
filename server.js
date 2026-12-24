@@ -34,6 +34,24 @@ async function main() {
     // Migration additive des bases des sprints prÃ©cÃ©dents.
     const ddl = cds.compile.to.sql(cds.model, { dialect: "sqlite" });
     await db.tx(async (tx) => {
+      const columns = await tx.run("PRAGMA table_info(orkestra_Activities)");
+      if (columns.length) {
+        const names = new Set(columns.map((c) => c.name.toLowerCase()));
+        if (!names.has("priority"))
+          await tx.run(
+            "ALTER TABLE orkestra_Activities ADD COLUMN priority INTEGER DEFAULT 2",
+          );
+        if (!names.has("dueat"))
+          await tx.run("ALTER TABLE orkestra_Activities ADD COLUMN dueAt TIMESTAMP_TEXT");
+      }
+      // CAP projects columns explicitly. Keep the table and rebuild only the outdated view.
+      const view = await tx.run("PRAGMA table_info(Agenda_Activities)");
+      if (!["priority","dueAt"].every(name => view.some(c => c.name === name))) {
+        const statement = ddl.find(sql => sql.startsWith("CREATE VIEW Agenda_Activities "));
+        if (!statement) throw Error("Projection des activités absente du modèle CAP");
+        await tx.run("DROP VIEW IF EXISTS Agenda_Activities");
+        await tx.run(statement);
+      }
       for (const sql of ddl) {
         if (
           /^CREATE (TABLE orkestra_|VIEW Agenda_)(Reports|Receipts|Merges|DayPlans|ImportGates)\b/.test(

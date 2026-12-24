@@ -160,6 +160,7 @@ async function importBatch(files) {
       " déjà présent(s).";
   } catch (e) {
     notice.textContent = e.message;
+    if(box.open && $("pasteText")) $("error").textContent=e.message;
     return;
   } finally {
     busy = false;

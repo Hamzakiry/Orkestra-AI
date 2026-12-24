@@ -158,6 +158,12 @@ module.exports = (service) => {
         title,
         startsAt,
         endsAt,
+        priority: item.priority,
+        dueAt: item.due
+          ? moment
+              .tz(input.day + " " + item.due, "YYYY-MM-DD HH:mm", true, zone)
+              .toISOString()
+          : null,
         revision: 1,
         done: false,
         locked: false,

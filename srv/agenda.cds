@@ -37,7 +37,7 @@ service Agenda {
   @requires: 'AgendaUser'
   action decline(reportID: UUID) returns Boolean;
   @requires: 'AgendaUser'
-  action save(ID: UUID, revision: Integer, title: String, day: String, time: String, duration: Integer, locked: Boolean, done: Boolean, reportID: UUID) returns UUID;
+  action save(ID: UUID, revision: Integer, title: String, day: String, time: String, duration: Integer, locked: Boolean, done: Boolean, priority: Integer, dueAt: String(30), reportID: UUID) returns UUID;
   @requires: 'AgendaUser'
   action remove(ID: UUID, revision: Integer) returns Boolean;
 }

@@ -127,7 +127,7 @@ module.exports = function register(service) {
       // Canal déclaré à titre informatif. Seul CAP fournit l'heure de réception.
       const via = req.headers?.["x-orkestra-channel"];
       const channel =
-        via === "file"
+        via === "daily-local" ? "daily-local" : via === "file"
           ? "file"
           : via === "codex-local" && source === "Codex"
             ? "codex-local"

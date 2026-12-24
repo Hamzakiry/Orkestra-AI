@@ -427,3 +427,260 @@ aside {
 #pilot [hidden] {
   display: none;
 }
+#week[hidden],
+#month[hidden] {
+  display: none;
+}
+#viewbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+#viewbar div {
+  background: #edf3ef;
+  border-radius: 12px;
+  padding: 3px;
+  display: flex;
+}
+#viewbar button {
+  padding: 8px 14px;
+  background: transparent;
+  color: #47665c;
+  border-radius: 10px;
+  font-size: 14px;
+}
+#viewbar [aria-pressed="true"],
+#month button[aria-pressed="true"] {
+  background: #164f40;
+  color: white;
+}
+#calendarCounts,
+#month > span {
+  font-size: 13px;
+  color: #47665c;
+}
+#month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  gap: 5px;
+}
+#month > span {
+  padding: 4px;
+}
+#month button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 2px;
+  background: #f2f6f2;
+  border: 1px solid transparent;
+}
+#month button[aria-current] {
+  border-color: #138565;
+}
+#month .outside {
+  background: white;
+  color: #6d7b75;
+}
+#month small {
+  background: #d2ebdd;
+  color: #104c3c;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 20px;
+}
+#month .hot {
+  background: #ffe4c1;
+  color: #763b0f;
+}
+#dayFocus:not(:empty) {
+  margin: 14px 0 6px;
+  font-size: 14px;
+}
+#dayFocus button {
+  display: block;
+  text-align: left;
+  margin-top: 6px;
+  width: 100%;
+  background: #edf5f0;
+  color: #164f40;
+  border-radius: 10px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#pasteText {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #a8bcb2;
+  border-radius: 10px;
+  padding: 10px;
+  font: inherit;
+}
+#previewReport {
+  overflow-wrap: anywhere;
+  max-height: 24vh;
+  overflow: auto;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.limits {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.limits label {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+.limits input,
+.limits select {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 650px) {
+  #month {
+    gap: 3px;
+  }
+  #month button {
+    flex-direction: column;
+    gap: 1px;
+    font-size: 14px;
+  }
+  #month small {
+    padding: 1px 4px;
+    font-size: 11px;
+  }
+  #calendarCounts {
+    font-size: 12px;
+  }
+}
+#myWork {
+  padding: 0;
+  margin: 18px 0;
+  overflow: hidden;
+}
+#myWork:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+}
+#myWork section {
+  padding: 22px 26px;
+  min-width: 0;
+  max-height: 380px;
+  overflow: auto;
+}
+#myWork h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  margin: 0 0 14px;
+}
+#myWork p,
+.workStatus {
+  color: #49635d;
+  margin: 7px 0;
+  font-size: 13px;
+}
+.workCount,
+.workTag {
+  padding: 3px 10px;
+  background: #edf3ef;
+  color: #345b50;
+  font-size: 12px;
+  border-radius: 20px;
+  letter-spacing: 0;
+}
+.workTag.over {
+  background: #fce9e4;
+  color: #963624;
+}
+.workTag.high {
+  background: #fff1cf;
+  color: #835000;
+}
+#myWork button {
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+  outline-offset: -3px;
+}
+.workItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid #e4ede8;
+  padding: 16px 0;
+}
+.workName {
+  flex: 1;
+}
+.workName small {
+  display: block;
+  font-weight: 400;
+  color: #677771;
+}
+.workTime {
+  color: #537168;
+  font-variant-numeric: tabular-nums;
+  max-width: 54px;
+}
+.workInbox {
+  background: #103f35;
+  color: white;
+}
+.workInbox .workCount {
+  background: #caf39e;
+  color: #123f34;
+}
+.workProposal {
+  display: grid;
+  gap: 5px;
+  border-top: 1px solid #ffffff36;
+  padding: 12px 0;
+  color: white;
+}
+.workMeta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #c6ded8;
+  font-size: 13px;
+  font-weight: 400;
+}
+.workMeta strong {
+  color: #caf39e;
+}
+.workMinutes {
+  margin-left: auto;
+}
+.workInbox .workStatus {
+  color: #ddede9;
+  display: block;
+  margin-bottom: 0;
+}
+@media (max-width: 780px) {
+  #myWork:not([hidden]) {
+    display: block;
+  }
+  #myWork section {
+    padding: 16px;
+  }
+  .workItem {
+    gap: 9px;
+    padding: 12px 0;
+    font-size: 14px;
+  }
+  .workTag {
+    padding: 3px 7px;
+  }
+}
